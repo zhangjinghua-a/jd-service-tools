@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>京东服务 · 智能客服数据看板</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Microsoft YaHei', sans-serif; background: #f0f2f5; padding: 16px; }
+
+  .header {
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+    color: #fff; padding: 16px 24px; border-radius: 8px; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .header h1 { font-size: 18px; }
+  .header .date { font-size: 12px; opacity: 0.9; }
+
+  .filter-bar {
+    background: #fff; border-radius: 8px; padding: 12px 20px; margin-bottom: 16px;
+    display: flex; gap: 16px; align-items: center; font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .filter-bar select, .filter-bar input {
+    border: 1px solid #d9d9d9; border-radius: 4px; padding: 5px 10px; font-size: 12px;
+  }
+  .filter-bar label { color: #666; }
+
+  /* KPI cards */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: #fff; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    text-align: center;
+  }
+  .kpi-card .label { font-size: 11px; color: #999; margin-bottom: 4px; }
+  .kpi-card .value { font-size: 24px; font-weight: bold; color: #2c3e50; }
+  .kpi-card .change { font-size: 11px; margin-top: 4px; }
+  .kpi-card .change.up { color: #27ae60; }
+  .kpi-card .change.down { color: #e74c3c; }
+
+  /* Chart panels */
+  .chart-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;
+  }
+  .chart-panel {
+    background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .chart-panel.full { grid-column: 1 / -1; }
+  .chart-panel h3 {
+    font-size: 13px; color: #333; margin-bottom: 10px; padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .chart-inner { width: 100%; height: 340px; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .data-table th { background: #fafafa; padding: 8px 10px; text-align: left; border-bottom: 2px solid #e8e8e8; color: #666; }
+  .data-table td { padding: 7px 10px; border-bottom: 1px solid #f0f0f0; }
+  .data-table tr:hover { background: #fafafa; }
+  .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .footer { text-align: center; color: #999; font-size: 10px; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>京东服务 · 智能客服数据看板</h1>
+  <div class="date">数据更新：2026-06-10 09:00</div>
+</div>
+
+<div class="filter-bar">
+  <label>日期范围：</label>
+  <input type="date" value="2026-06-01"> <span>至</span> <input type="date" value="2026-06-10">
+  <label style="margin-left:12px;">入口：</label>
+  <select>
+    <option>全部入口</option>
+    <option>sdk_item</option><option>jd_m_fwgz</option><option>sdk_recent</option>
+    <option>jd_m_lsjz</option><option>wx_item</option><option>sdk_shop</option>
+  </select>
+  <label style="margin-left:12px;">应答方式：</label>
+  <select>
+    <option>全部</option><option>大模型</option><option>非大模型</option>
+  </select>
+</div>
+
+<!-- KPI 总览 -->
+<div class="kpi-row">
+  <div class="kpi-card">
+    <div class="label">总会话量</div>
+    <div class="value">5,588</div>
+    <div class="change up">日环比 ↑3.2%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">转人工量</div>
+    <div class="value">1,126</div>
+    <div class="change down">日环比 ↓1.5%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">整体分流比</div>
+    <div class="value">79.8%</div>
+    <div class="change up">周环比 ↑0.6%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">整体满意度</div>
+    <div class="value">96.3%</div>
+    <div class="change up">周环比 ↑0.4%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">问卷回收数</div>
+    <div class="value">452</div>
+    <div class="change down">日环比 ↓2.8%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="label">外呼满意度</div>
+    <div class="value">94.7%</div>
+    <div class="change up">周环比 ↑1.1%</div>
+  </div>
+</div>
+
+<!-- 图一：各入口变化趋势 + 图二：店铺维度趋势 -->
+<div class="chart-grid">
+  <div class="chart-panel">
+    <h3>📊 各入口变化趋势 — 总量、分流比、满意度</h3>
+    <div class="chart-inner" id="chart-entry-trend"></div>
+  </div>
+  <div class="chart-panel">
+    <h3>📊 各入口转人工量 — 周环比趋势</h3>
+    <div class="chart-inner" id="chart-entry-transfer"></div>
+  </div>
+</div>
+
+<!-- 图三：店铺维度趋势 -->
+<div class="chart-grid">
+  <div class="chart-panel full">
+    <h3>🏪 店铺维度 — 各店铺分流比变化趋势</h3>
+    <div class="chart-inner" id="chart-shop-trend"></div>
+  </div>
+</div>
+
+<!-- 图四：整体满意度 + 图五：应答方式对比 -->
+<div class="chart-grid">
+  <div class="chart-panel">
+    <h3>📋 整体满意度 & 问卷回收 — 日环比趋势</h3>
+    <div class="chart-inner" id="chart-satisfaction"></div>
+  </div>
+  <div class="chart-panel">
+    <h3>🤖 应答方式对比 — 大模型 vs 非大模型</h3>
+    <div class="chart-inner" id="chart-model-compare"></div>
+  </div>
+</div>
+
+<!-- 图六：服务类型话题变化 + 图七：语音热点 -->
+<div class="chart-grid">
+  <div class="chart-panel">
+    <h3>🔥 在线客服 — 主要变化话题趋势</h3>
+    <div class="chart-inner" id="chart-topic-trend"></div>
+  </div>
+  <div class="chart-panel">
+    <h3>🎤 语音客服 — 意图分布 & 分流比</h3>
+    <div class="chart-inner" id="chart-voice-dist"></div>
+  </div>
+</div>
+
+<!-- 图八：答案树难度 -->
+<div class="chart-grid">
+  <div class="chart-panel full">
+    <h3>🌲 答案树难度 — 日触发量明细（支持勾选查看）</h3>
+    <div class="chart-inner" id="chart-answer-tree" style="height:380px;"></div>
+  </div>
+</div>
+
+<script>
+// ====== 通用工具 ======
+const colors = ['#c0392b','#2980b9','#27ae60','#e67e22','#8e44ad','#16a085','#d35400','#2c3e50','#95a5a6'];
+const dates = ['06-01','06-02','06-03','06-04','06-05','06-06','06-07','06-08','06-09','06-10'];
+
+function makeChart(domId, option) {
+  const dom = document.getElementById(domId);
+  const chart = echarts.init(dom);
+  chart.setOption(option);
+  window.addEventListener('resize', () => chart.resize());
+  return chart;
+}
+
+// ====== 图一：各入口变化趋势 ======
+makeChart('chart-entry-trend', {
+  tooltip: { trigger: 'axis' },
+  legend: { bottom: 0, textStyle: { fontSize: 10 } },
+  grid: { left: 50, right: 50, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: dates, axisLabel: { fontSize: 10 } },
+  yAxis: [
+    { type: 'value', name: '会话量', axisLabel: { fontSize: 10 } },
+    { type: 'value', name: '分流比(%)', axisLabel: { fontSize: 10 }, min: 60, max: 90 }
+  ],
+  series: [
+    { name: 'sdk_item', type: 'line', data: [620,598,635,580,612,640,628,605,618,632], smooth: true, symbol: 'none' },
+    { name: 'jd_m_fwgz', type: 'line', data: [480,510,495,520,508,515,490,505,498,512], smooth: true, symbol: 'none' },
+    { name: 'sdk_recent', type: 'line', data: [380,370,392,365,375,388,372,360,378,385], smooth: true, symbol: 'none' },
+    { name: 'wx_item', type: 'line', data: [290,305,288,310,295,300,285,308,292,298], smooth: true, symbol: 'none' },
+    { name: 'jd_h5_bmyw', type: 'line', data: [250,245,260,238,255,248,252,240,258,262], smooth: true, symbol: 'none' },
+    { name: '分流比', type: 'line', yAxisIndex: 1, data: [78.5,79.2,78.8,80.1,79.5,80.3,79.8,80.5,79.6,79.8],
+      smooth: true, lineStyle: { type: 'dashed', width: 2.5 }, symbol: 'none', itemStyle: { color: '#e74c3c' } }
+  ]
+});
+
+// ====== 图二：各入口转人工量 ======
+makeChart('chart-entry-transfer', {
+  tooltip: { trigger: 'axis' },
+  legend: { bottom: 0, textStyle: { fontSize: 10 } },
+  grid: { left: 50, right: 30, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: dates, axisLabel: { fontSize: 10 } },
+  yAxis: { type: 'value', name: '转人工量', axisLabel: { fontSize: 10 } },
+  series: [
+    { name: 'sdk_item', type: 'bar', stack: 'total', data: [120,108,135,112,115,128,118,110,122,125], barWidth: '55%' },
+    { name: 'jd_m_fwgz', type: 'bar', stack: 'total', data: [95,100,88,105,92,98,102,90,96,99] },
+    { name: 'sdk_recent', type: 'bar', stack: 'total', data: [70,65,72,60,68,75,62,68,71,67] },
+    { name: 'wx_item', type: 'bar', stack: 'total', data: [55,58,50,60,52,48,54,56,50,53] },
+    { name: 'jd_h5_bmyw', type: 'bar', stack: 'total', data: [42,45,38,48,40,44,41,39,43,46] }
+  ]
+});
+
+// ====== 图三：店铺维度 ======
+makeChart('chart-shop-trend', {
+  tooltip: { trigger: 'axis' },
+  legend: { bottom: 0, textStyle: { fontSize: 10 } },
+  grid: { left: 50, right: 50, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: dates, axisLabel: { fontSize: 10 } },
+  yAxis: [
+    { type: 'value', name: '总量', axisLabel: { fontSize: 10 } },
+    { type: 'value', name: '分流比(%)', axisLabel: { fontSize: 10 }, min: 60, max: 90 }
+  ],
+  series: [
+    { name: '1000089641 总量', type: 'line', data: [380,360,392,355,370,385,365,358,372,380], smooth: true, symbol: 'none' },
+    { name: '1000372406 总量', type: 'line', data: [310,325,308,330,315,320,305,328,312,318], smooth: true, symbol: 'none' },
+    { name: '20355021 总量', type: 'line', data: [250,240,258,235,245,252,242,238,248,255], smooth: true, symbol: 'none' },
+    { name: '平均分流比', type: 'line', yAxisIndex: 1, data: [77.2,78.5,77.8,79.2,78.5,80.1,79.5,80.8,79.2,80.5],
+      smooth: true, lineStyle: { type: 'dashed', width: 2.5 }, symbol: 'none', itemStyle: { color: '#e74c3c' } }
+  ]
+});
+
+// ====== 图四：满意度 ======
+makeChart('chart-satisfaction', {
+  tooltip: { trigger: 'axis' },
+  legend: { bottom: 0, textStyle: { fontSize: 10 } },
+  grid: { left: 50, right: 50, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: dates, axisLabel: { fontSize: 10 } },
+  yAxis: [
+    { type: 'value', name: '数量', axisLabel: { fontSize: 10 } },
+    { type: 'value', name: '满意度(%)', axisLabel: { fontSize: 10 }, min: 90, max: 100 }
+  ],
+  series: [
+    { name: '回收会话数', type: 'bar', data: [430,445,420,460,438,452,415,448,440,452], barWidth: '35%', itemStyle: { color: '#2980b9' } },
+    { name: '问卷回收数', type: 'bar', data: [180,195,175,210,185,198,170,200,190,205], barWidth: '35%', itemStyle: { color: '#27ae60' } },
+    { name: '整体满意度', type: 'line', yAxisIndex: 1, data: [95.8,96.2,95.5,96.8,96.1,96.5,95.9,96.9,96.3,96.3],
+      smooth: true, lineStyle: { width: 2.5 }, symbol: 'none', itemStyle: { color: '#e74c3c' } }
+  ]
+});
+
+// ====== 图五：大模型 vs 非大模型 ======
+makeChart('chart-model-compare', {
+  tooltip: { trigger: 'axis' },
+  legend: { bottom: 0, textStyle: { fontSize: 10 } },
+  grid: { left: 50, right: 50, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: dates, axisLabel: { fontSize: 10 } },
+  yAxis: [
+    { type: 'value', name: '总量', axisLabel: { fontSize: 10 } },
+    { type: 'value', name: '分流比(%)', axisLabel: { fontSize: 10 }, min: 60, max: 95 }
+  ],
+  series: [
+    { name: '大模型 总量', type: 'bar', data: [3200,3150,3380,3250,3400,3480,3350,3500,3420,3550], barWidth: '35%', itemStyle: { color: '#2980b9' } },
+    { name: '非大模型 总量', type: 'bar', data: [1800,1750,1850,1780,1820,1900,1880,1920,1860,1890], barWidth: '35%', itemStyle: { color: '#95a5a6' } },
+    { name: '大模型分流比', type: 'line', yAxisIndex: 1, data: [82.5,83.2,82.8,84.1,83.5,84.8,83.8,85.2,84.5,84.8], smooth: true, symbol: 'none', itemStyle: { color: '#27ae60' } },
+    { name: '非大模型分流比', type: 'line', yAxisIndex: 1, data: [68.5,69.2,68.8,70.1,69.5,70.8,69.8,71.2,70.5,70.8], smooth: true, symbol: 'none', itemStyle: { color: '#e67e22' } }
+  ]
+});
+
+// ====== 图六：话题变化趋势 ======
+makeChart('chart-topic-trend', {
+  tooltip: { trigger: 'axis' },
+  legend: { bottom: 0, textStyle: { fontSize: 10 } },
+  grid: { left: 50, right: 30, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: dates, axisLabel: { fontSize: 10 } },
+  yAxis: { type: 'value', name: '触发量', axisLabel: { fontSize: 10 } },
+  series: [
+    { name: '联系客服', type: 'line', data: [180,175,190,165,185,178,170,182,175,170], smooth: true, symbol: 'none', itemStyle: { color: '#e74c3c' } },
+    { name: '送装一体上门', type: 'line', data: [120,115,130,108,122,118,125,112,128,130], smooth: true, symbol: 'none', itemStyle: { color: '#2980b9' } },
+    { name: '服务退役/退订', type: 'line', data: [85,78,90,72,88,80,75,82,78,85], smooth: true, symbol: 'none', itemStyle: { color: '#e67e22' } },
+    { name: '家电服务·内容', type: 'line', data: [220,210,235,205,225,215,230,208,222,240], smooth: true, symbol: 'none', itemStyle: { color: '#27ae60' } },
+    { name: '家庭维修·导购', type: 'line', data: [150,145,155,138,148,142,152,140,145,155], smooth: true, symbol: 'none', itemStyle: { color: '#8e44ad' } }
+  ]
+});
+
+// ====== 图七：语音意图分布 ======
+makeChart('chart-voice-dist', {
+  tooltip: { trigger: 'axis' },
+  legend: { bottom: 0, textStyle: { fontSize: 10 } },
+  grid: { left: 50, right: 50, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: ['联系客服','家庭维修\n服务导购','家电服务\n服务内容','家庭维修\n服务内容','家电清洗\n服务导购','闲聊\nother'], axisLabel: { fontSize: 9 } },
+  yAxis: [
+    { type: 'value', name: '触发量', axisLabel: { fontSize: 10 } },
+    { type: 'value', name: '分流比(%)', axisLabel: { fontSize: 10 }, min: 60, max: 90 }
+  ],
+  series: [
+    { name: '触发量', type: 'bar', data: [280,195,320,165,210,380], barWidth: '40%', itemStyle: { color: '#2980b9' } },
+    { name: '分流比', type: 'line', yAxisIndex: 1, data: [73.5,81.2,78.8,82.5,79.8,72.2], symbol: 'circle', symbolSize: 8, itemStyle: { color: '#e74c3c' } }
+  ]
+});
+
+// ====== 图八：答案树难度 ======
+makeChart('chart-answer-tree', {
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { bottom: 0, textStyle: { fontSize: 10 } },
+  grid: { left: 50, right: 30, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: ['联系客服','家电服务\n服务内容','家庭维修\n服务导购','家电清洗\n服务内容','送装一体\n上门','家电安装\n服务内容','家电清洗\n服务导购'], axisLabel: { fontSize: 9 } },
+  yAxis: { type: 'value', name: '日触发量', axisLabel: { fontSize: 10 } },
+  series: [
+    { name: '命中', type: 'bar', data: [420,380,350,320,280,250,220], barWidth: '55%', itemStyle: { color: '#27ae60' } },
+    { name: '未命中', type: 'bar', data: [80,65,55,48,42,38,30], barWidth: '55%', itemStyle: { color: '#e74c3c' } }
+  ]
+});
+</script>
+
+<div class="footer">
+  京东服务 · 智能客服数据看板 | 数据来源：客服系统 | 自动生成于 2026-06-10
+</div>
+
+</body>
+</html>

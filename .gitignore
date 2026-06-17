@@ -1,0 +1,13 @@
+# 敏感数据 - 不上传
+数据/
+*.rar
+*.zip
+*.tgz
+
+# 不工作的工具
+工具/FastGithub/
+工具/WattToolkit_Setup*.exe
+
+# 临时文件
+*.lnk
+*_out.txt

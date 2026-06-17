@@ -1,0 +1,15 @@
+{
+  "firstStartTime": "2026-05-14T12:56:37.104Z",
+  "opusProMigrationComplete": true,
+  "sonnet1m45MigrationComplete": true,
+  "seenNotifications": {},
+  "migrationVersion": 13,
+  "userID": "e126de45ccf4bcb9cc3e56ebd1abd466b0abd21d392efb253bfd8de0e7418e7e",
+  "changelogLastFetched": 1778763398137
+}{
+  "primaryApi": "anthropic",
+  "anthropic": {
+    "baseUrl": "https://fake-test-url-for-demo.com",
+    "apiKey": "sk-fake-key-123456"
+  }
+}

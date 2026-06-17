@@ -1,0 +1,9 @@
+@echo off
+echo 正在启动 GitHub 加速...
+start "" "C:\Users\Administrator\Desktop\京东服务工具集\工具\FastGithub\FastGithub.UI.exe"
+echo 等待加速器就绪（10秒）...
+timeout /t 10 /nobreak >nul
+echo 正在打开 GitHub...
+start "" "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" --proxy-server="127.0.0.1:38457" https://github.com
+echo 完成！如果页面没加载出来，等几秒刷新一下。
+pause

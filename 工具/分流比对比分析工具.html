@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分流比对比分析工具</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  padding: 20px;
+}
+.container { max-width: 960px; margin: 0 auto; }
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #1a73e8, #1557b0);
+  color: #fff; padding: 28px 32px;
+  border-radius: 12px 12px 0 0; text-align: center;
+}
+.header h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.header p { font-size: 13px; opacity: 0.85; }
+
+/* Steps */
+.step {
+  background: #fff; padding: 20px 28px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.step:last-of-type { border-radius: 0 0 12px 12px; }
+.step-title {
+  font-size: 15px; font-weight: 700; color: #1a73e8;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.step-num {
+  background: #1a73e8; color: #fff; width: 24px; height: 24px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+}
+.step-num.done { background: #34a853; }
+
+/* Upload */
+.upload-zone {
+  border: 2px dashed #d0d0d0; border-radius: 10px;
+  padding: 36px; text-align: center; cursor: pointer;
+  transition: all .2s; background: #fafafa;
+}
+.upload-zone:hover { border-color: #1a73e8; background: #f0f5ff; }
+.upload-zone.dragover { border-color: #1a73e8; background: #e8f0fe; }
+.upload-zone input { display: none; }
+.upload-icon { font-size: 36px; margin-bottom: 8px; }
+.upload-text { font-size: 14px; color: #666; }
+.upload-hint { font-size: 12px; color: #999; margin-top: 4px; }
+
+/* File info */
+.file-list { margin-top: 12px; }
+.file-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px; background: #e8f0fe; border-radius: 6px;
+  margin-bottom: 6px; font-size: 13px;
+}
+.file-item .name { font-weight: 600; color: #1a73e8; }
+.file-item .info { color: #666; font-size: 12px; }
+.file-item .remove { color: #e31436; cursor: pointer; font-weight: 700; }
+
+/* Status */
+.status { font-size: 13px; color: #666; padding: 8px 0; }
+.status.ok { color: #34a853; }
+.status.err { color: #e31436; }
+
+/* Selects */
+.select-row {
+  display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+}
+.select-row label { font-size: 13px; color: #666; }
+.select-row select {
+  padding: 8px 12px; border: 1px solid #d0d0d0; border-radius: 6px;
+  font-size: 14px; min-width: 140px;
+}
+.btn {
+  padding: 10px 24px; border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all .2s;
+}
+.btn-primary { background: #1a73e8; color: #fff; }
+.btn-primary:hover { background: #1557b0; }
+.btn-primary:disabled { background: #ccc; cursor: not-allowed; }
+.btn-outline { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }
+.btn-outline:hover { background: #f0f5ff; }
+
+/* Results */
+.result-section { margin-top: 20px; }
+.result-card {
+  background: #fff; border-radius: 10px; padding: 24px 28px;
+  margin-bottom: 16px; box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+.result-card h3 { font-size: 16px; margin-bottom: 16px; color: #333; }
+
+/* Summary cards */
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.summary-item {
+  background: #fff; border-radius: 10px; padding: 18px;
+  text-align: center; box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+.summary-item .label { font-size: 12px; color: #888; margin-bottom: 4px; }
+.summary-item .value { font-size: 26px; font-weight: 700; }
+.summary-item .sub { font-size: 12px; color: #999; margin-top: 2px; }
+.value.green { color: #34a853; }
+.value.red { color: #e31436; }
+.value.blue { color: #1a73e8; }
+
+/* Tables */
+table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+th {
+  background: #f5f7fa; padding: 10px 12px; text-align: left;
+  font-weight: 600; color: #555; border-bottom: 2px solid #e0e0e0;
+}
+td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; }
+tr:hover td { background: #fafbfc; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.highlight { background: #fffde7 !important; }
+.tag {
+  display: inline-block; padding: 2px 8px; border-radius: 12px;
+  font-size: 11px; font-weight: 600;
+}
+.tag-up { background: #e8f5e9; color: #2e7d32; }
+.tag-down { background: #fce4ec; color: #c62828; }
+
+.conclusion {
+  background: #fffde7; border-left: 4px solid #f9a825;
+  padding: 16px 20px; border-radius: 6px; font-size: 14px; line-height: 1.8;
+  color: #555;
+}
+.conclusion b { color: #333; }
+
+.footer { text-align: center; color: #ccc; font-size: 12px; margin-top: 20px; }
+
+.note { font-size: 12px; background: #f5f5f5; padding: 10px 14px; border-radius: 6px; color: #888; margin-top: 12px; }
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📊 分流比对比分析工具</h1>
+    <p>上传明细数据 → 选择对比日期 → 自动归因分流比变化</p>
+  </div>
+
+  <!-- Step 1: Upload -->
+  <div class="step">
+    <div class="step-title"><span class="step-num" id="num1">1</span> 上传数据文件</div>
+    <div class="upload-zone" id="uploadZone">
+      <div class="upload-icon">📁</div>
+      <div class="upload-text">点击上传 或 拖拽文件到此处</div>
+      <div class="upload-hint">支持 .csv / .xlsx，可同时上传多个文件 | 自动识别编码（GBK/UTF-8/UTF-16LE）</div>
+      <input type="file" id="fileInput" multiple accept=".csv,.xlsx">
+    </div>
+    <div class="file-list" id="fileList"></div>
+    <div class="status" id="uploadStatus"></div>
+  </div>
+
+  <!-- Step 2: Select dates -->
+  <div class="step hidden" id="step2">
+    <div class="step-title"><span class="step-num" id="num2">2</span> 选择对比日期</div>
+    <div class="select-row">
+      <label>基准日期：</label>
+      <select id="dateA"></select>
+      <label style="margin-left:12px;">对比日期：</label>
+      <select id="dateB"></select>
+      <button class="btn btn-primary" id="btnAnalyze">开始分析</button>
+    </div>
+    <div class="note" id="dateNote"></div>
+  </div>
+
+  <!-- Results -->
+  <div class="result-section hidden" id="resultSection">
+    <div class="summary-grid" id="summaryGrid"></div>
+    <div class="result-card">
+      <h3>🎯 核心意图维度 — 分流比变化归因（影响从高到低）</h3>
+      <div id="intentTable"></div>
+    </div>
+        <div class="result-card hidden" id="vendorCard">
+      <div id="vendorTable"></div>
+    </div>
+    <div class="result-card hidden" id="entryCard">
+      <div id="entryTable"></div>
+    </div>
+    <div class="result-card">
+      <h3>🔑 分析结论</h3>
+      <div class="conclusion" id="conclusion"></div>
+    </div>
+  </div>
+
+  <div class="footer">分流比对比分析工具 v2.2 | 支持汇总表 + 明细表 | 数据在浏览器内处理，不上传</div>
+</div>
+
+<script>
+// ===== Global State =====
+let allData = []; // aggregated: [{dt, intent, sessions, machine, _file, _type}]
+let dateList = [];
+
+// ===== Step 1: File Upload =====
+const uploadZone = document.getElementById('uploadZone');
+const fileInput = document.getElementById('fileInput');
+const fileList = document.getElementById('fileList');
+const uploadStatus = document.getElementById('uploadStatus');
+
+uploadZone.addEventListener('click', () => fileInput.click());
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadZone.classList.remove('dragover');
+  handleFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+
+let uploadedFiles = [];
+
+async function handleFiles(files) {
+  for (const f of files) {
+    if (uploadedFiles.find(u => u.name === f.name && u.size === f.size)) continue;
+    uploadedFiles.push(f);
+    addFileItem(f);
+    await parseFile(f);
+  }
+  updateAfterUpload();
+}
+
+function addFileItem(f) {
+  const div = document.createElement('div');
+  div.className = 'file-item';
+  div.innerHTML = '<span><span class="name">' + escapeHtml(f.name) + '</span> <span class="info">(' + formatSize(f.size) + ')</span></span><span class="remove" data-name="' + escapeHtml(f.name) + '">✕</span>';
+  div.querySelector('.remove').addEventListener('click', () => removeFile(f.name));
+  fileList.appendChild(div);
+}
+
+function removeFile(name) {
+  uploadedFiles = uploadedFiles.filter(f => f.name !== name);
+  allData = allData.filter(r => r._file !== name);
+  fileList.innerHTML = '';
+  uploadedFiles.forEach(f => addFileItem(f));
+  updateAfterUpload();
+}
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + 'B';
+  if (bytes < 1048576) return (bytes/1024).toFixed(1) + 'KB';
+  return (bytes/1048576).toFixed(1) + 'MB';
+}
+
+// ===== Encoding Detection =====
+function detectEncoding(buffer) {
+  // Check BOM
+  if (buffer[0] === 0xFF && buffer[1] === 0xFE) return 'utf-16le';
+  if (buffer[0] === 0xFE && buffer[1] === 0xFF) return 'utf-16be';
+  if (buffer[0] === 0xEF && buffer[1] === 0xBB && buffer[2] === 0xBF) return 'utf-8';
+
+  // Try UTF-8 first
+  try {
+    const u8 = new TextDecoder('utf-8', {fatal: true}).decode(buffer);
+    // Check if it has valid Chinese-looking content
+    if (/[一-鿿]/.test(u8) || /会话|意图|纯机|服务商/.test(u8)) return 'utf-8';
+  } catch(e) {}
+
+  // Try GBK
+  try {
+    const gbk = new TextDecoder('gbk', {fatal: true}).decode(buffer);
+    if (/[一-鿿]/.test(gbk)) return 'gbk';
+  } catch(e) {}
+
+  // Try UTF-16LE without BOM
+  try {
+    const u16 = new TextDecoder('utf-16le', {fatal: true}).decode(buffer);
+    if (/[一-鿿]/.test(u16)) return 'utf-16le';
+  } catch(e) {}
+
+  // Fallback: try all and pick best
+  const candidates = ['utf-8', 'gbk', 'utf-16le'];
+  let best = 'utf-8', bestScore = 0;
+  for (const enc of candidates) {
+    try {
+      const text = new TextDecoder(enc, {fatal: true}).decode(buffer);
+      const chineseCount = (text.match(/[一-鿿]/g) || []).length;
+      const hasKeywords = /会话|意图|纯机|服务|分流|用户|消息|是否/g.test(text);
+      const score = chineseCount + (hasKeywords ? 1000 : 0);
+      if (score > bestScore) { bestScore = score; best = enc; }
+    } catch(e) {}
+  }
+  return best;
+}
+
+// ===== Format Detection =====
+// Returns { type: 'summary'|'detail', cols: {dt, intent, ...} }
+function detectFormat(headers) {
+  const h = headers.map(x => String(x || '').trim());
+
+  // Check for summary format markers
+  const hasSessionCount = h.some(t => /会话数|业务咨询量|进线量/.test(t));
+  const hasMachineCount = h.some(t => /机器应答|纯机应答|机器分流|应答数/.test(t));
+
+  if (hasSessionCount && hasMachineCount) {
+    // Summary format: dt, 意图名称, 会话数, 机器应答数, 分流比
+    const cols = { dt: -1, intent: -1, sessions: -1, machine: -1 };
+    h.forEach((t, i) => {
+      if (/^(dt|日期|date)$/i.test(t) && cols.dt < 0) cols.dt = i;
+      if (/(意图名称|核心意图|意图)/.test(t) && cols.intent < 0) cols.intent = i;
+      if (/(会话数|业务咨询量|进线量)/.test(t) && cols.sessions < 0) cols.sessions = i;
+      if (/(机器应答|纯机应答|机器分流|应答数)/.test(t) && cols.machine < 0) cols.machine = i;
+    });
+    if (cols.dt < 0) cols.dt = 0;
+    if (cols.intent < 0) cols.intent = h.findIndex(t => /意图|名称/.test(t));
+    if (cols.sessions < 0) cols.sessions = h.findIndex(t => /会话|数量|量/.test(t) && !/ID|id/.test(t));
+    if (cols.machine < 0) cols.machine = h.findIndex(t => /机器|应答|分流/.test(t));
+    return { type: 'summary', cols };
+  }
+
+  // Detail format: dt, 会话ID, ..., 核心意图, ..., 是否纯机
+  const cols = { dt: -1, sid: -1, intent: -1, pure: -1, entry: -1, vendor: -1, nav: -1 };
+  h.forEach((t, i) => {
+    if (/^(dt|日期|date)$/i.test(t) && cols.dt < 0) cols.dt = i;
+    if (/(会话|session).*(id|ID)/.test(t) && cols.sid < 0) cols.sid = i;
+    if (/核心意图/.test(t) && cols.intent < 0) cols.intent = i;
+    if (/是否纯机/.test(t) && cols.pure < 0) cols.pure = i;
+    if (/^入口$|渠道/.test(t) && cols.entry < 0) cols.entry = i;
+    if (/(服务商|店铺|商家)/.test(t) && !/服务商ID/i.test(t) && cols.vendor < 0) cols.vendor = i;
+    if (/应答或导航|^导航$/.test(t) && cols.nav < 0) cols.nav = i;
+  });
+  if (cols.dt < 0) cols.dt = 0;
+  if (cols.sid < 0) cols.sid = h.findIndex(t => /ID/.test(t));
+  if (cols.intent < 0) cols.intent = h.findIndex(t => /意图/.test(t) && !/子意图/.test(t));
+  if (cols.pure < 0) cols.pure = h.findIndex(t => /纯机/.test(t));
+  if (cols.entry < 0) cols.entry = h.findIndex(t => /入口|渠道/.test(t));
+  if (cols.vendor < 0) cols.vendor = h.findIndex(t => /^服务商$|店铺|商家/.test(t));
+  if (cols.nav < 0) cols.nav = h.findIndex(t => /应答或导航|^导航$/.test(t));
+  return { type: 'detail', cols };
+}
+
+// ===== Parse CSV =====
+function parseCSVLine(line) {
+  const result = [];
+  let current = '', inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') { inQuotes = !inQuotes; }
+    else if (ch === ',' && !inQuotes) { result.push(current); current = ''; }
+    else { current += ch; }
+  }
+  result.push(current);
+  return result;
+}
+
+async function parseCSV(file) {
+  const buffer = new Uint8Array(await file.arrayBuffer());
+  const enc = detectEncoding(buffer);
+  const text = new TextDecoder(enc).decode(buffer);
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  if (lines.length < 2) return [];
+
+  const headers = lines[0].split(',').map(h => (h || '').replace(/^"|"$/g, '').trim());
+  const fmt = detectFormat(headers);
+  const rows = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const vals = parseCSVLine(lines[i]);
+    if (vals.length < 2) continue;
+
+    if (fmt.type === 'summary') {
+      const dt = String(vals[fmt.cols.dt] || '').trim();
+      const intent = String(vals[fmt.cols.intent] || '').trim();
+      const sessions = parseInt(vals[fmt.cols.sessions]) || 0;
+      const machine = parseInt(vals[fmt.cols.machine]) || 0;
+      if (!dt || !intent || sessions === 0) continue;
+      rows.push({ dt: normalizeDate(dt), intent, sessions, machine, _file: file.name, _type: 'summary' });
+    } else {
+      if (vals.length < Math.max(fmt.cols.dt, fmt.cols.sid, fmt.cols.intent, fmt.cols.pure, fmt.cols.entry, fmt.cols.vendor) + 1) continue;
+      const dt = String(vals[fmt.cols.dt] || '').trim();
+      const sid = String(vals[fmt.cols.sid] || '').trim();
+      const intent = String(vals[fmt.cols.intent] || '').trim();
+      const pure = String(vals[fmt.cols.pure] || '').trim();
+        const entry = fmt.cols.entry >= 0 ? String(vals[fmt.cols.entry] || '').trim() : '';
+        const vendor = fmt.cols.vendor >= 0 ? String(vals[fmt.cols.vendor] || '').trim() : '';
+      const navVal = fmt.cols.nav >= 0 ? String(vals[fmt.cols.nav] || '').trim() : '';
+      const isNav = navVal === '导航';
+      if (!sid || !dt) continue;
+      rows.push({ dt: normalizeDate(dt), sid, intent: intent || '(空)', pureMachine: pure === '是', isNav: isNav, entry: entry || '(空)', vendor: vendor || '(空)', _file: file.name, _type: 'detail' });
+    }
+  }
+  return rows;
+}
+
+// ===== Parse Excel =====
+function parseXLSX(file) {
+  return new Promise((resolve, reject) => {
+    if (typeof XLSX === 'undefined') {
+      reject(new Error('XLSX库未加载，请确认网络连接正常（需从CDN加载SheetJS）'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const wb = XLSX.read(e.target.result, { type: 'array' });
+        const data = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+        if (data.length < 2) { resolve([]); return; }
+
+        const headers = data[0].map(h => String(h || '').trim());
+        const fmt = detectFormat(headers);
+        const rows = [];
+
+        for (let i = 1; i < data.length; i++) {
+          const r = data[i];
+          if (!r || r.length < 2) continue;
+
+          if (fmt.type === 'summary') {
+            const dt = normalizeDate(r[fmt.cols.dt]);
+            const intent = String(r[fmt.cols.intent] || '').trim();
+            const sessions = parseInt(r[fmt.cols.sessions]) || 0;
+            const machine = parseInt(r[fmt.cols.machine]) || 0;
+            if (!dt || !intent || sessions === 0) continue;
+            rows.push({ dt, intent, sessions, machine, _file: file.name, _type: 'summary' });
+          } else {
+            if (!r || r.length < Math.max(fmt.cols.dt, fmt.cols.sid, fmt.cols.intent, fmt.cols.pure, fmt.cols.entry, fmt.cols.vendor) + 1) continue;
+            const dt = normalizeDate(r[fmt.cols.dt]);
+            const sid = String(r[fmt.cols.sid] || '').trim();
+            const intent = String(r[fmt.cols.intent] || '').trim();
+            const pure = String(r[fmt.cols.pure] || '').trim();
+            const entry = fmt.cols.entry >= 0 ? String(r[fmt.cols.entry] || '').trim() : '';
+            const vendor = fmt.cols.vendor >= 0 ? String(r[fmt.cols.vendor] || '').trim() : '';
+            const navVal = fmt.cols.nav >= 0 ? String(r[fmt.cols.nav] || '').trim() : '';
+            const isNav = navVal === '导航';
+            if (!sid || !dt) continue;
+            rows.push({ dt, sid, intent: intent || '(空)', pureMachine: pure === '是', isNav: isNav, entry: entry || '(空)', vendor: vendor || '(空)', _file: file.name, _type: 'detail' });
+          }
+        }
+        resolve(rows);
+      } catch(err) { reject(err); }
+    };
+    reader.onerror = reject;
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+// ===== Date Normalization =====
+function normalizeDate(dt) {
+  if (dt == null || dt === '') return '';
+  dt = String(dt);
+  // Handle Excel serial number (e.g. 46183)
+  const num = parseFloat(dt);
+  if (!isNaN(num) && num > 40000 && num < 60000) {
+    // Convert Excel date serial to yyyy/MM/dd
+    const d = new Date((num - 25569) * 86400 * 1000);
+    return d.getFullYear() + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + String(d.getDate()).padStart(2,'0');
+  }
+  // Handle yyyy/MM/dd or yyyy-MM-dd
+  let cleaned = dt.replace(/-/g, '/');
+  // Handle datetime like "2026/6/9 14:30:00" → "2026/06/09"
+  const match = cleaned.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+  if (match) {
+    return match[1] + '/' + match[2].padStart(2,'0') + '/' + match[3].padStart(2,'0');
+  }
+  return cleaned.substring(0, 10);
+}
+
+// ===== Parse File =====
+async function parseFile(file) {
+  uploadStatus.textContent = '正在解析 ' + file.name + '...';
+  uploadStatus.className = 'status';
+  try {
+    let rows;
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (ext === 'csv') {
+      rows = await parseCSV(file);
+    } else if (ext === 'xlsx') {
+      rows = await parseXLSX(file);
+    } else {
+      uploadStatus.textContent = '⚠ 不支持的文件格式: ' + file.name;
+      uploadStatus.className = 'status err';
+      return;
+    }
+    if (rows && rows.length > 0) {
+      allData = allData.concat(rows);
+      uploadStatus.textContent = '✅ ' + file.name + ' 解析成功 (' + rows.length + ' 条记录)';
+      uploadStatus.className = 'status ok';
+    } else {
+      uploadStatus.textContent = '⚠ ' + file.name + ' 未解析到有效数据';
+      uploadStatus.className = 'status err';
+    }
+  } catch(e) {
+    uploadStatus.textContent = '❌ ' + file.name + ' 解析出错: ' + e.message;
+    uploadStatus.className = 'status err';
+  }
+}
+
+// ===== Update after upload =====
+function updateAfterUpload() {
+  // Extract unique dates from all data (both summary and detail rows have dt)
+  const dateSet = new Set();
+  allData.forEach(r => dateSet.add(r.dt));
+  dateList = Array.from(dateSet).sort();
+
+  const step2 = document.getElementById('step2');
+  const dateA = document.getElementById('dateA');
+  const dateB = document.getElementById('dateB');
+  const dateNote = document.getElementById('dateNote');
+
+  if (dateList.length >= 2) {
+    step2.classList.remove('hidden');
+    document.getElementById('num1').classList.add('done');
+    dateA.innerHTML = dateB.innerHTML = '';
+    dateList.forEach((d, i) => {
+      const cnt = countSessions(d);
+      dateA.innerHTML += '<option value="' + d + '">' + d + ' (' + cnt.toLocaleString() + ' 会话)</option>';
+      dateB.innerHTML += '<option value="' + d + '"' + (i === dateList.length-1 ? ' selected' : '') + '>' + d + ' (' + cnt.toLocaleString() + ' 会话)</option>';
+    });
+    if (dateList.length > 1) dateB.value = dateList[dateList.length-1];
+    const detailCount = allData.filter(r => r._type === 'detail').length;
+    const summaryCount = allData.filter(r => r._type === 'summary').length;
+    dateNote.textContent = '检测到 ' + dateList.length + ' 天数据（汇总表 ' + summaryCount + ' 条 + 明细 ' + detailCount + ' 条）';
+    document.getElementById('btnAnalyze').disabled = false;
+  } else if (dateList.length === 1) {
+    step2.classList.remove('hidden');
+    dateNote.textContent = '⚠ 只检测到1天数据（' + dateList[0] + '），请上传包含至少2天数据的文件';
+    document.getElementById('btnAnalyze').disabled = true;
+  } else {
+    step2.classList.add('hidden');
+  }
+}
+
+function countSessions(dt) {
+  const items = allData.filter(r => r.dt === dt);
+  // If summary rows exist, sum their sessions
+  const summaryRows = items.filter(r => r._type === 'summary');
+  if (summaryRows.length > 0) return summaryRows.reduce((s, r) => s + r.sessions, 0);
+  // Otherwise count unique session IDs from detail rows
+  return new Set(items.map(r => r.sid)).size;
+}
+
+// ===== Aggregation (unified: handles both summary and detail) =====
+function aggregate(dt) {
+  const items = allData.filter(r => r.dt === dt);
+  const summaryRows = items.filter(r => r._type === 'summary');
+  const detailRows = items.filter(r => r._type === 'detail');
+
+  // If we have summary data, use it directly
+  if (summaryRows.length > 0) {
+    const intentMap = {};
+    summaryRows.forEach(r => {
+      if (!intentMap[r.intent]) intentMap[r.intent] = { sessions: 0, machine: 0 };
+      intentMap[r.intent].sessions += r.sessions;
+      intentMap[r.intent].machine += r.machine;
+    });
+    const totalSessions = summaryRows.reduce((s, r) => s + r.sessions, 0);
+    return { intents: intentMap, totalSessions };
+  }
+
+  // Aggregate detail rows: group by intent+sid, track vendor/entry per session
+  const sessionMap = {};
+  detailRows.forEach(r => {
+    const key = r.intent + '|' + r.sid;
+    if (!sessionMap[key]) sessionMap[key] = { intent: r.intent, sid: r.sid, vendor: r.vendor || '(空)', entry: r.entry || '(空)', allPure: true, hasNonNav: false };
+    // Only check purity on non-导航 rows; 导航 rows are excluded from purity check
+    if (!r.isNav) {
+      sessionMap[key].hasNonNav = true;
+      if (!r.pureMachine) sessionMap[key].allPure = false;
+    }
+    if (!sessionMap[key].vendor || sessionMap[key].vendor === '(空)') sessionMap[key].vendor = r.vendor || '(空)';
+    if (!sessionMap[key].entry || sessionMap[key].entry === '(空)') sessionMap[key].entry = r.entry || '(空)';
+  });
+
+  const intentMap = {};
+  const vendorMap = {};
+  const entryMap = {};
+  Object.values(sessionMap).forEach(s => {
+    const isPureSession = s.hasNonNav && s.allPure;
+    if (!intentMap[s.intent]) intentMap[s.intent] = { sessions: 0, machine: 0 };
+    intentMap[s.intent].sessions++;
+    if (isPureSession) intentMap[s.intent].machine++;
+
+    if (!vendorMap[s.vendor]) vendorMap[s.vendor] = { sessions: 0, machine: 0 };
+    vendorMap[s.vendor].sessions++;
+    if (isPureSession) vendorMap[s.vendor].machine++;
+
+    if (!entryMap[s.entry]) entryMap[s.entry] = { sessions: 0, machine: 0 };
+    entryMap[s.entry].sessions++;
+    if (isPureSession) entryMap[s.entry].machine++;
+  });
+
+  const totalSessions = new Set(detailRows.map(r => r.sid)).size;
+  return { intents: intentMap, vendors: vendorMap, entries: entryMap, totalSessions, isDetail: true };
+}
+
+
+// Helper: calculate contributions for any dimension (intent/vendor/entry)
+function calcContributions(mapA, mapB, totalA, totalB) {
+  const allKeys = new Set([...Object.keys(mapA), ...Object.keys(mapB)]);
+  const result = [];
+  allKeys.forEach(key => {
+    const a = mapA[key] || { sessions: 0, machine: 0 };
+    const b = mapB[key] || { sessions: 0, machine: 0 };
+    const rateA = a.sessions > 0 ? a.machine / a.sessions : 0;
+    const rateB = b.sessions > 0 ? b.machine / b.sessions : 0;
+    const contribA = totalA > 0 ? a.machine / totalA : 0;
+    const contribB = totalB > 0 ? b.machine / totalB : 0;
+    const delta = contribB - contribA;
+    result.push({
+      key,
+      sA: a.sessions, mA: a.machine, rateA, contribA,
+      sB: b.sessions, mB: b.machine, rateB, contribB,
+      delta, deltaPct: delta * 100,
+      shareA: totalA > 0 ? a.sessions / totalA : 0,
+      shareB: totalB > 0 ? b.sessions / totalB : 0,
+    });
+  });
+  result.sort((a, b) => b.delta - a.delta);
+  return result;
+}
+
+// Helper: render a dimension table
+function renderDimTable(title, icon, divId, contribs, dateA, dateB) {
+  if (!contribs || contribs.length === 0) return;
+  let thtml = '<h3>' + icon + ' ' + title + '</h3><table><thead><tr>' +
+    '<th>排名</th><th>名称</th><th>' + dateA + ' 量</th><th>' + dateA + ' 分流率</th>' +
+    '<th>' + dateB + ' 量</th><th>' + dateB + ' 分流率</th><th>贡献变化(pp)</th><th>占比变化</th>' +
+    '</tr></thead><tbody>';
+  contribs.forEach((c, i) => {
+    var cls = Math.abs(c.deltaPct) > 0.3 ? ' highlight' : '';
+    var tagHtml = c.deltaPct > 0.05
+      ? ' <span class="tag tag-up">↑ 推高</span>'
+      : (c.deltaPct < -0.05 ? ' <span class="tag tag-down">↓ 拉低</span>' : '');
+    thtml += '<tr class="' + cls + '">' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td>' + escapeHtml(c.key) + tagHtml + '</td>' +
+      '<td class="num">' + c.sA.toLocaleString() + '</td>' +
+      '<td class="num">' + (c.rateA * 100).toFixed(1) + '%</td>' +
+      '<td class="num">' + c.sB.toLocaleString() + '</td>' +
+      '<td class="num">' + (c.rateB * 100).toFixed(1) + '%</td>' +
+      '<td class="num" style="font-weight:700;color:' + (c.deltaPct >= 0 ? '#2e7d32' : '#c62828') + '">' + (c.deltaPct >= 0 ? '+' : '') + c.deltaPct.toFixed(2) + '</td>' +
+      '<td class="num">' + (c.shareB - c.shareA >= 0 ? '+' : '') + ((c.shareB - c.shareA) * 100).toFixed(2) + 'pp</td>' +
+      '</tr>';
+  });
+  thtml += '</tbody></table>';
+  document.getElementById(divId).innerHTML = thtml;
+  document.getElementById(divId).parentElement.classList.remove('hidden');
+}
+
+// ===== Analysis =====
+document.getElementById('btnAnalyze').addEventListener('click', runAnalysis);
+
+function runAnalysis() {
+  const dateA = document.getElementById('dateA').value;
+  const dateB = document.getElementById('dateB').value;
+  if (!dateA || !dateB || dateA === dateB) return;
+
+  const aggA = aggregate(dateA);
+  const aggB = aggregate(dateB);
+  const totalA = aggA.totalSessions;
+  const totalB = aggB.totalSessions;
+
+  if (totalA === 0 || totalB === 0) {
+    document.getElementById('intentTable').innerHTML = '<p style="color:#e31436;padding:16px;">⚠ 其中一天数据为空，请检查数据或重新选择日期</p>';
+    return;
+  }
+
+  const intentContribs = calcContributions(aggA.intents, aggB.intents, totalA, totalB);
+  const vendorContribs = aggA.vendors ? calcContributions(aggA.vendors, aggB.vendors, totalA, totalB) : null;
+  const entryContribs = aggA.entries ? calcContributions(aggA.entries, aggB.entries, totalA, totalB) : null;
+
+  const machineTotalA = Object.values(aggA.intents).reduce((s, v) => s + v.machine, 0);
+  const machineTotalB = Object.values(aggB.intents).reduce((s, v) => s + v.machine, 0);
+  const rateTotalA = totalA > 0 ? machineTotalA / totalA : 0;
+  const rateTotalB = totalB > 0 ? machineTotalB / totalB : 0;
+  const rateChange = (rateTotalB - rateTotalA) * 100;
+
+  // Render
+  renderResults(dateA, dateB, totalA, totalB, rateTotalA, rateTotalB, rateChange, intentContribs, vendorContribs, entryContribs);
+}
+function renderResults(dateA, dateB, totalA, totalB, rateA, rateB, rateChange, intentContribs, vendorContribs, entryContribs) {
+  const section = document.getElementById('resultSection');
+  section.classList.remove('hidden');
+  document.getElementById('num2').classList.add('done');
+
+  const isUp = rateChange >= 0;
+  const upClass = isUp ? 'green' : 'red';
+  const upArrow = isUp ? '↑' : '↓';
+  const upWord = isUp ? '提升' : '下降';
+
+  // Summary cards
+  document.getElementById('summaryGrid').innerHTML =
+    '<div class="summary-item"><div class="label">' + dateA + ' 进线量</div><div class="value blue">' + totalA.toLocaleString() + '</div></div>' +
+    '<div class="summary-item"><div class="label">' + dateB + ' 进线量</div><div class="value blue">' + totalB.toLocaleString() + '</div><div class="sub">' + (totalB >= totalA ? '+' : '') + (totalB - totalA).toLocaleString() + ' (' + (totalB >= totalA ? '+' : '') + ((totalB-totalA)/totalA*100).toFixed(1) + '%)</div></div>' +
+    '<div class="summary-item"><div class="label">分流比变化</div><div class="value ' + upClass + '">' + upArrow + ' ' + Math.abs(rateChange).toFixed(2) + 'pp</div><div class="sub">' + (rateA*100).toFixed(2) + '% → ' + (rateB*100).toFixed(2) + '%</div></div>';
+
+  // Intent table
+  let tableHTML = '<table><thead><tr>' +
+    '<th>排名</th><th>核心意图</th><th>' + dateA + ' 量</th><th>' + dateA + ' 分流率</th>' +
+    '<th>' + dateB + ' 量</th><th>' + dateB + ' 分流率</th><th>贡献变化(pp)</th><th>占比变化</th>' +
+    '</tr></thead><tbody>';
+
+  intentContribs.forEach((c, i) => {
+    const cls = Math.abs(c.deltaPct) > 0.5 ? ' highlight' : '';
+    const tagHtml = c.deltaPct > 0.05
+      ? ' <span class="tag tag-up">↑ 推高</span>'
+      : (c.deltaPct < -0.05 ? ' <span class="tag tag-down">↓ 拉低</span>' : '');
+    tableHTML += '<tr class="' + cls + '">' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td>' + escapeHtml(c.key) + tagHtml + '</td>' +
+      '<td class="num">' + c.sA.toLocaleString() + '</td>' +
+      '<td class="num">' + (c.rateA * 100).toFixed(1) + '%</td>' +
+      '<td class="num">' + c.sB.toLocaleString() + '</td>' +
+      '<td class="num">' + (c.rateB * 100).toFixed(1) + '%</td>' +
+      '<td class="num" style="font-weight:700;color:' + (c.deltaPct >= 0 ? '#2e7d32' : '#c62828') + '">' + (c.deltaPct >= 0 ? '+' : '') + c.deltaPct.toFixed(2) + '</td>' +
+      '<td class="num">' + (c.shareB - c.shareA >= 0 ? '+' : '') + ((c.shareB - c.shareA) * 100).toFixed(2) + 'pp</td>' +
+      '</tr>';
+  });
+  tableHTML += '</tbody></table>';
+    document.getElementById('intentTable').innerHTML = tableHTML;
+
+  // Render vendor and entry dimension tables (detail data only)
+  if (vendorContribs) {
+    renderDimTable('服务商维度 — 分流比变化归因', '🏪', 'vendorTable', vendorContribs, dateA, dateB);
+  }
+  if (entryContribs) {
+    renderDimTable('入口维度 — 分流比变化归因', '📡', 'entryTable', entryContribs, dateA, dateB);
+  }
+
+  // Conclusion
+  const topPositives = intentContribs.filter(c => c.deltaPct > 0.1).slice(0, 3);
+  const topNegatives = intentContribs.filter(c => c.deltaPct < -0.1).slice(-3).reverse();
+
+  let conclusionText = '<b>【分流比' + upWord + ' ' + Math.abs(rateChange).toFixed(1) + ' 个百分点】</b><br><br>';
+  conclusionText += '📈 <b>分流比从 ' + (rateA*100).toFixed(2) + '% ' + upArrow + ' ' + (rateB*100).toFixed(2) + '%</b>，进线量从 ' + totalA.toLocaleString() + ' → ' + totalB.toLocaleString();
+
+  if (topPositives.length > 0) {
+    conclusionText += '<br><br>🔺 <b>推动' + upWord + '的Top ' + topPositives.length + '场景：</b><br>';
+    topPositives.forEach((c, i) => {
+      conclusionText += (i+1) + '. <b>' + escapeHtml(c.key) + '</b>：贡献 <span style="color:#2e7d32">+' + c.deltaPct.toFixed(2) + 'pp</span>，';
+      conclusionText += '量 ' + c.sA.toLocaleString() + '→' + c.sB.toLocaleString() + '，';
+      conclusionText += '分流率 ' + (c.rateA*100).toFixed(1) + '%→' + (c.rateB*100).toFixed(1) + '%<br>';
+    });
+  }
+
+  if (topNegatives.length > 0) {
+    conclusionText += '<br>🔻 <b>拖累' + upWord + '的Top ' + topNegatives.length + '场景：</b><br>';
+    topNegatives.forEach((c, i) => {
+      conclusionText += (i+1) + '. <b>' + escapeHtml(c.key) + '</b>：贡献 <span style="color:#c62828">' + c.deltaPct.toFixed(2) + 'pp</span>，';
+      conclusionText += '量 ' + c.sA.toLocaleString() + '→' + c.sB.toLocaleString() + '，';
+      conclusionText += '分流率 ' + (c.rateA*100).toFixed(1) + '%→' + (c.rateB*100).toFixed(1) + '%<br>';
+    });
+  }
+
+    // Add vendor/entry top impact if available
+  if (vendorContribs && vendorContribs.length > 0) {
+    var tv = vendorContribs[0];
+    conclusionText += '<br><br>🏪 <b>影响最大的服务商：</b><b>' + escapeHtml(tv.key) + '</b>，贡献 <span style="color:' + (tv.deltaPct >= 0 ? '#2e7d32' : '#c62828') + '">' + (tv.deltaPct >= 0 ? '+' : '') + tv.deltaPct.toFixed(2) + 'pp</span>，';
+    conclusionText += '量 ' + tv.sA.toLocaleString() + '→' + tv.sB.toLocaleString() + '，分流率 ' + (tv.rateA*100).toFixed(1) + '%→' + (tv.rateB*100).toFixed(1) + '%';
+  }
+  if (entryContribs && entryContribs.length > 0) {
+    var te = entryContribs[0];
+    conclusionText += '<br><br>📡 <b>影响最大的入口：</b><b>' + escapeHtml(te.key) + '</b>，贡献 <span style="color:' + (te.deltaPct >= 0 ? '#2e7d32' : '#c62828') + '">' + (te.deltaPct >= 0 ? '+' : '') + te.deltaPct.toFixed(2) + 'pp</span>，';
+    conclusionText += '量 ' + te.sA.toLocaleString() + '→' + te.sB.toLocaleString() + '，分流率 ' + (te.rateA*100).toFixed(1) + '%→' + (te.rateB*100).toFixed(1) + '%';
+  }
+  document.getElementById('conclusion').innerHTML = conclusionText;
+  document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+</script>
+</body>
+</html>

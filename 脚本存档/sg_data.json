@@ -1,0 +1,1570 @@
+{
+  "1": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 8,
+      "colExcel": "I",
+      "colLabel": "转接环节",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    },
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 8,
+      "colExcel": "I",
+      "colLabel": "转接环节",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    }
+  ],
+  "10": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 8,
+      "colExcel": "I",
+      "colLabel": "转接环节",
+      "skuCat": "家用电器>家电服务>家电安装"
+    },
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 8,
+      "colExcel": "I",
+      "colLabel": "转接环节",
+      "skuCat": "家装建材>装修服务>安装维修"
+    },
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 8,
+      "colExcel": "I",
+      "colLabel": "转接环节",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    },
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家充电桩",
+      "catE": "充电桩安装",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 8,
+      "colExcel": "I",
+      "colLabel": "转接环节",
+      "skuCat": "汽车用品>汽车充电装备>安装服务"
+    },
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 8,
+      "colExcel": "I",
+      "colLabel": "转接环节",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    },
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "代扔服务",
+      "catE": "代扔家居等",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 8,
+      "colExcel": "I",
+      "colLabel": "转接环节",
+      "skuCat": "到家服务>代扔服务>家电家居代扔\n15980  39497  40124"
+    }
+  ],
+  "10375009": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 9,
+      "colExcel": "J",
+      "colLabel": "",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    },
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 33,
+      "colExcel": "AH",
+      "colLabel": "转接环节",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "10378950": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 9,
+      "colExcel": "J",
+      "colLabel": "",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 14,
+      "colExcel": "O",
+      "colLabel": "转接环节",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    }
+  ],
+  "10378951": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 9,
+      "colExcel": "J",
+      "colLabel": "",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 14,
+      "colExcel": "O",
+      "colLabel": "转接环节",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    }
+  ],
+  "10378962": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 9,
+      "colExcel": "J",
+      "colLabel": "",
+      "skuCat": "家用电器>家电服务>家电安装"
+    },
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 26,
+      "colExcel": "AA",
+      "colLabel": "转接环节",
+      "skuCat": "家用电器>家电服务>家电安装"
+    },
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 33,
+      "colExcel": "AH",
+      "colLabel": "转接环节",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "10378963": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 9,
+      "colExcel": "J",
+      "colLabel": "",
+      "skuCat": "家装建材>装修服务>安装维修"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 14,
+      "colExcel": "O",
+      "colLabel": "转接环节",
+      "skuCat": "家装建材>装修服务>安装维修"
+    },
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 26,
+      "colExcel": "AA",
+      "colLabel": "转接环节",
+      "skuCat": "家装建材>装修服务>安装维修"
+    },
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 33,
+      "colExcel": "AH",
+      "colLabel": "转接环节",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "10378964": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 9,
+      "colExcel": "J",
+      "colLabel": "",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 14,
+      "colExcel": "O",
+      "colLabel": "转接环节",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    }
+  ],
+  "10378967": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "代扔服务",
+      "catE": "代扔家居等",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 9,
+      "colExcel": "J",
+      "colLabel": "",
+      "skuCat": "到家服务>代扔服务>家电家居代扔\n15980  39497  40124"
+    }
+  ],
+  "10378969": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家充电桩",
+      "catE": "充电桩安装",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 14,
+      "colExcel": "O",
+      "colLabel": "转接环节",
+      "skuCat": "汽车用品>汽车充电装备>安装服务"
+    }
+  ],
+  "104382965": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 15,
+      "colExcel": "P",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 16,
+      "colExcel": "Q",
+      "colLabel": "",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    }
+  ],
+  "104382992": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 15,
+      "colExcel": "P",
+      "colLabel": "客服管家后台",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    }
+  ],
+  "104383026": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 15,
+      "colExcel": "P",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    }
+  ],
+  "105161905": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 15,
+      "colExcel": "P",
+      "colLabel": "客服管家后台",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "106088955": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 11,
+      "colExcel": "L",
+      "colLabel": "",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 17,
+      "colExcel": "R",
+      "colLabel": "转接环节",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    },
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 23,
+      "colExcel": "X",
+      "colLabel": "转接环节",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    }
+  ],
+  "106088960": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 11,
+      "colExcel": "L",
+      "colLabel": "",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 17,
+      "colExcel": "R",
+      "colLabel": "转接环节",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    },
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 23,
+      "colExcel": "X",
+      "colLabel": "转接环节",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    }
+  ],
+  "106095471": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 6,
+      "colExcel": "G",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    },
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 20,
+      "colExcel": "U",
+      "colLabel": "转接环节",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    }
+  ],
+  "106580593": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 21,
+      "colExcel": "V",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护>京东>京东洗衣服务衣鞋2件任洗价值200"
+    }
+  ],
+  "106580603": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 12,
+      "colExcel": "M",
+      "colLabel": "客服管家后台",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "106580615": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 12,
+      "colExcel": "M",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    }
+  ],
+  "106580633": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 12,
+      "colExcel": "M",
+      "colLabel": "客服管家后台",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    }
+  ],
+  "106580635": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 12,
+      "colExcel": "M",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    }
+  ],
+  "106768901": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 15,
+      "colExcel": "P",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护>京东>京东洗衣服务衣鞋2件任洗价值200"
+    }
+  ],
+  "106768905": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 12,
+      "colExcel": "M",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护>京东>京东洗衣服务衣鞋2件任洗价值200"
+    }
+  ],
+  "106962467": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家充电桩",
+      "catE": "充电桩安装",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 6,
+      "colExcel": "G",
+      "colLabel": "客服管家后台",
+      "skuCat": "汽车用品>汽车充电装备>安装服务"
+    }
+  ],
+  "110159675": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "代扔服务",
+      "catE": "代扔家居等",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 6,
+      "colExcel": "G",
+      "colLabel": "客服管家后台",
+      "skuCat": "到家服务>代扔服务>家电家居代扔\n15980  39497  40124"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "代扔服务",
+      "catE": "代扔家居等",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 14,
+      "colExcel": "O",
+      "colLabel": "转接环节",
+      "skuCat": "到家服务>代扔服务>家电家居代扔\n15980  39497  40124"
+    }
+  ],
+  "110889759": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 6,
+      "colExcel": "G",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 14,
+      "colExcel": "O",
+      "colLabel": "转接环节",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "110901079": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 11,
+      "colExcel": "L",
+      "colLabel": "",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 17,
+      "colExcel": "R",
+      "colLabel": "转接环节",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    },
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 36,
+      "colExcel": "AK",
+      "colLabel": "转接环节",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "129779402": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 11,
+      "colExcel": "L",
+      "colLabel": "",
+      "skuCat": "家用电器>家电服务>家电安装"
+    },
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 29,
+      "colExcel": "AD",
+      "colLabel": "转接环节",
+      "skuCat": "家用电器>家电服务>家电安装"
+    },
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 36,
+      "colExcel": "AK",
+      "colLabel": "转接环节",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "129779425": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 6,
+      "colExcel": "G",
+      "colLabel": "客服管家后台",
+      "skuCat": "家用电器>家电服务>家电安装"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 14,
+      "colExcel": "O",
+      "colLabel": "转接环节",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "129780144": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 17,
+      "colExcel": "R",
+      "colLabel": "转接环节",
+      "skuCat": "家用电器>家电服务>家电安装"
+    },
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 11,
+      "colExcel": "L",
+      "colLabel": "",
+      "skuCat": "家装建材>装修服务>安装维修"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 17,
+      "colExcel": "R",
+      "colLabel": "转接环节",
+      "skuCat": "家装建材>装修服务>安装维修"
+    },
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 29,
+      "colExcel": "AD",
+      "colLabel": "转接环节",
+      "skuCat": "家装建材>装修服务>安装维修"
+    },
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 36,
+      "colExcel": "AK",
+      "colLabel": "转接环节",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "129780152": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 6,
+      "colExcel": "G",
+      "colLabel": "客服管家后台",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "129780197": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 11,
+      "colExcel": "L",
+      "colLabel": "",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 17,
+      "colExcel": "R",
+      "colLabel": "转接环节",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    }
+  ],
+  "129780206": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 6,
+      "colExcel": "G",
+      "colLabel": "客服管家后台",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    }
+  ],
+  "129780344": [
+    {
+      "store": "自营店",
+      "venderId": "1000089641",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 6,
+      "colExcel": "G",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    },
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售后",
+      "isOfficial": false,
+      "col": 20,
+      "colExcel": "U",
+      "colLabel": "转接环节",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    }
+  ],
+  "130989975": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家充电桩",
+      "catE": "充电桩安装",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 12,
+      "colExcel": "M",
+      "colLabel": "客服管家后台",
+      "skuCat": "汽车用品>汽车充电装备>安装服务"
+    }
+  ],
+  "132051782": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 12,
+      "colExcel": "M",
+      "colLabel": "客服管家后台",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "132310727": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 18,
+      "colExcel": "S",
+      "colLabel": "客服管家后台",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    }
+  ],
+  "132310774": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 18,
+      "colExcel": "S",
+      "colLabel": "客服管家后台",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "132310893": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 18,
+      "colExcel": "S",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护>京东>京东洗衣服务衣鞋2件任洗价值200"
+    }
+  ],
+  "132311172": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 21,
+      "colExcel": "V",
+      "colLabel": "客服管家后台",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    }
+  ],
+  "132311193": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 21,
+      "colExcel": "V",
+      "colLabel": "客服管家后台",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "132374772": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 15,
+      "colExcel": "P",
+      "colLabel": "客服管家后台",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "132929982": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家充电桩",
+      "catE": "充电桩安装",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 15,
+      "colExcel": "P",
+      "colLabel": "客服管家后台",
+      "skuCat": "汽车用品>汽车充电装备>安装服务"
+    },
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家充电桩",
+      "catE": "充电桩安装",
+      "psType": "售前",
+      "isOfficial": false,
+      "col": 17,
+      "colExcel": "R",
+      "colLabel": "转接环节",
+      "skuCat": "汽车用品>汽车充电装备>安装服务"
+    }
+  ],
+  "133559777": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 21,
+      "colExcel": "V",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    }
+  ],
+  "133559968": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 21,
+      "colExcel": "V",
+      "colLabel": "客服管家后台",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "133560289": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 21,
+      "colExcel": "V",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    }
+  ],
+  "133560803": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 18,
+      "colExcel": "S",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    }
+  ],
+  "133560853": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 18,
+      "colExcel": "S",
+      "colLabel": "客服管家后台",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "133560910": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 18,
+      "colExcel": "S",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    }
+  ],
+  "134511648": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 27,
+      "colExcel": "AB",
+      "colLabel": "客服管家后台",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "134511743": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 27,
+      "colExcel": "AB",
+      "colLabel": "客服管家后台",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    }
+  ],
+  "134511756": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 27,
+      "colExcel": "AB",
+      "colLabel": "客服管家后台",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "134511808": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家充电桩",
+      "catE": "充电桩安装",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 27,
+      "colExcel": "AB",
+      "colLabel": "客服管家后台",
+      "skuCat": "汽车用品>汽车充电装备>安装服务"
+    }
+  ],
+  "134511820": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 27,
+      "colExcel": "AB",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "135367065": [
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 34,
+      "colExcel": "AI",
+      "colLabel": "客服管家后台",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "135367073": [
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 31,
+      "colExcel": "AF",
+      "colLabel": "客服管家后台",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "135367766": [
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 34,
+      "colExcel": "AI",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护>京东>京东洗衣服务衣鞋2件任洗价值200"
+    }
+  ],
+  "135368247": [
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 34,
+      "colExcel": "AI",
+      "colLabel": "客服管家后台",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "135368254": [
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 31,
+      "colExcel": "AF",
+      "colLabel": "客服管家后台",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "135733372": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "服务家充电桩",
+      "catE": "充电桩安装",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 18,
+      "colExcel": "S",
+      "colLabel": "客服管家后台",
+      "skuCat": "汽车用品>汽车充电装备>安装服务"
+    }
+  ],
+  "135733379": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "服务家充电桩",
+      "catE": "充电桩安装",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 21,
+      "colExcel": "V",
+      "colLabel": "客服管家后台",
+      "skuCat": "汽车用品>汽车充电装备>安装服务"
+    }
+  ],
+  "135733387": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 18,
+      "colExcel": "S",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "135733393": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 21,
+      "colExcel": "V",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "135733429": [
+    {
+      "store": "维修旗舰店",
+      "venderId": "20355021",
+      "catD": "代扔服务",
+      "catE": "代扔家居等",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 18,
+      "colExcel": "S",
+      "colLabel": "客服管家后台",
+      "skuCat": "到家服务>代扔服务>家电家居代扔\n15980  39497  40124"
+    }
+  ],
+  "135733525": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 27,
+      "colExcel": "AB",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    }
+  ],
+  "135733535": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 27,
+      "colExcel": "AB",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    }
+  ],
+  "135733546": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家安装",
+      "catE": "安装服务",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 24,
+      "colExcel": "Y",
+      "colLabel": "客服管家后台",
+      "skuCat": "家用电器>家电服务>家电安装"
+    }
+  ],
+  "135733561": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家维修",
+      "catE": "维修家用电器等",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 24,
+      "colExcel": "Y",
+      "colLabel": "客服管家后台",
+      "skuCat": "家装建材>装修服务>安装维修"
+    }
+  ],
+  "135733567": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家3C",
+      "catE": "维修3C等数码产品",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 24,
+      "colExcel": "Y",
+      "colLabel": "客服管家后台",
+      "skuCat": "手机通讯>手机服务>保障服务"
+    }
+  ],
+  "135733577": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家充电桩",
+      "catE": "充电桩安装",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 24,
+      "colExcel": "Y",
+      "colLabel": "客服管家后台",
+      "skuCat": "汽车用品>汽车充电装备>安装服务"
+    }
+  ],
+  "135733581": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 24,
+      "colExcel": "Y",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "135733597": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "代扔服务",
+      "catE": "代扔家居等",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 24,
+      "colExcel": "Y",
+      "colLabel": "客服管家后台",
+      "skuCat": "到家服务>代扔服务>家电家居代扔\n15980  39497  40124"
+    }
+  ],
+  "135733611": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "家电清洗",
+      "catE": "清洗家电",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 24,
+      "colExcel": "Y",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>家政保洁"
+    }
+  ],
+  "135733615": [
+    {
+      "store": "京至店",
+      "venderId": "1000372406",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 24,
+      "colExcel": "Y",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护"
+    }
+  ],
+  "135993101": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 15,
+      "colExcel": "P",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "135993138": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 12,
+      "colExcel": "M",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "135993190": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "代扔服务",
+      "catE": "代扔家居等",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 15,
+      "colExcel": "P",
+      "colLabel": "客服管家后台",
+      "skuCat": "到家服务>代扔服务>家电家居代扔\n15980  39497  40124"
+    }
+  ],
+  "135993228": [
+    {
+      "store": "安装旗舰店",
+      "venderId": "10115876",
+      "catD": "代扔服务",
+      "catE": "代扔家居等",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 12,
+      "colExcel": "M",
+      "colLabel": "客服管家后台",
+      "skuCat": "到家服务>代扔服务>家电家居代扔\n15980  39497  40124"
+    }
+  ],
+  "136415357": [
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 31,
+      "colExcel": "AF",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "136415398": [
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "服务家搬家",
+      "catE": "搬家类",
+      "psType": "售前",
+      "isOfficial": true,
+      "col": 34,
+      "colExcel": "AI",
+      "colLabel": "客服管家后台",
+      "skuCat": "本地生活/旅游出行>生活服务>搬家货运服务\n4938  11760  27963"
+    }
+  ],
+  "136415827": [
+    {
+      "store": "JD service",
+      "venderId": "1000088467",
+      "catD": "衣物洗护",
+      "catE": "洗衣洗鞋",
+      "psType": "售后",
+      "isOfficial": true,
+      "col": 31,
+      "colExcel": "AF",
+      "colLabel": "客服管家后台",
+      "skuCat": "服饰内衣>洗衣服务>服装洗护>京东>京东洗衣服务衣鞋2件任洗价值200"
+    }
+  ]
+}

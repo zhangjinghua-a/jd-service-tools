@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>京东服务 · 客服工单流程</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Microsoft YaHei', sans-serif; background: #e8ecf1; padding: 25px 20px; }
+
+  h1 { text-align: center; color: #1a1a2e; font-size: 20px; margin-bottom: 20px; }
+  h1 span { font-size: 12px; color: #999; font-weight: normal; display: block; margin-top: 3px; }
+
+  /* Page = one flowchart section */
+  .page {
+    background: #fff; border-radius: 8px; padding: 22px 18px; margin-bottom: 20px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06); page-break-inside: avoid;
+    max-width: 960px; margin-left: auto; margin-right: auto;
+  }
+  .page h2 { font-size: 14px; color: #c0392b; border-left: 3px solid #c0392b; padding-left: 9px; margin-bottom: 16px; }
+
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  /* Box styles */
+  .start-end { background: #27ae60; color: #fff; border-radius: 16px; padding: 7px 24px; font-weight: bold; font-size: 12px; white-space: nowrap; }
+  .box {
+    background: #fff; border: 2px solid #3498db; color: #2c3e50; border-radius: 5px;
+    padding: 7px 12px; font-size: 11px; text-align: center; line-height: 1.45;
+    max-width: 250px; min-width: 120px;
+  }
+  .box.red    { border-color: #e74c3c; background: #fdf2f2; }
+  .box.orange { border-color: #e67e22; background: #fef9f4; }
+  .box.purple { border-color: #8e44ad; background: #fdf5ff; }
+  .box.green  { border-color: #27ae60; background: #f0faf4; }
+  .box.gray   { border-color: #95a5a6; background: #f8f9fa; }
+
+  /* Diamond */
+  .diamond-wrap { display: flex; align-items: center; justify-content: center; padding: 2px 0; }
+  .diamond {
+    width: 140px; height: 48px; background: #fef9e7; border: 2px solid #f39c12;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 28px;
+  }
+  .diamond.wide { width: 170px; }
+  .diamond span { font-size: 10.5px; color: #7d6608; text-align: center; line-height: 1.35; }
+
+  /* Arrows */
+  .arrow { width: 2px; height: 20px; background: #7f8c8d; position: relative; }
+  .arrow::after { content: '▼'; position: absolute; bottom: -4px; left: -5px; font-size: 7px; color: #7f8c8d; }
+  .arrow.short { height: 12px; }
+
+  .arrow-r { width: 24px; height: 2px; background: #7f8c8d; position: relative; flex-shrink: 0; }
+  .arrow-r::after { content: '▶'; position: absolute; right: -2px; top: -6px; font-size: 6px; color: #7f8c8d; }
+
+  /* Vertical connector line */
+  .vline { width: 2px; background: #7f8c8d; }
+  .hline { height: 2px; background: #7f8c8d; }
+
+  /* Branch layout */
+  .branch-row { display: flex; align-items: flex-start; justify-content: center; width: 100%; }
+  .branch-col { display: flex; flex-direction: column; align-items: center; padding: 0 14px; flex: 1; min-width: 0; }
+  .branch-label { font-size: 10px; font-weight: bold; margin-bottom: 3px; white-space: nowrap; }
+  .branch-label.green { color: #27ae60; }
+  .branch-label.red   { color: #e74c3c; }
+  .branch-label.orange { color: #e67e22; }
+
+  .sub-split { display: flex; width: 100%; }
+  .sub-split .half { display: flex; flex-direction: column; align-items: center; flex: 1; padding: 0 6px; }
+
+  /* Note box */
+  .note {
+    background: #fff9c4; border: 1px dashed #f9a825; border-radius: 4px;
+    padding: 5px 10px; font-size: 10px; color: #c79100; max-width: 230px; text-align: center; line-height: 1.4;
+  }
+
+  /* Horizontal row flow */
+  .row-flow { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 0; }
+
+  /* Timeline reference */
+  .timeline-box {
+    background: #f0f4ff; border: 1px solid #b0c4de; border-radius: 5px;
+    padding: 8px 12px; font-size: 10.5px; color: #2c3e50; text-align: left;
+    line-height: 1.55; min-width: 340px;
+  }
+  .timeline-box b { color: #c0392b; }
+
+  /* Compact tag */
+  .tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 3px; margin: 1px 2px; }
+  .tag.red { background: #fde8e8; color: #c0392b; }
+  .tag.green { background: #e6f9e6; color: #27ae60; }
+  .tag.blue { background: #e6f0ff; color: #2980b9; }
+</style>
+</head>
+<body>
+
+<h1>京东服务 · 客服工单处理流程<span>基于 2026-05-29 业务沟通会 | 双击浏览器打开可缩放</span></h1>
+
+<!-- ====== 图一：客户进线分流 ====== -->
+<div class="page">
+<h2>一、客户进线 → 诉求分流</h2>
+<div class="flow">
+
+  <div class="start-end">客户进线</div>
+  <div class="arrow"></div>
+
+  <div class="diamond-wrap"><div class="diamond wide"><span>诉求类型？</span></div></div>
+
+  <div class="branch-row" style="margin-top:4px;">
+
+    <!-- 改时间 -->
+    <div class="branch-col">
+      <div class="branch-label" style="color:#2980b9;">改时间</div>
+      <div class="vline" style="height:12px;"></div>
+      <div class="box green" style="border-color:#2980b9;background:#f0f7ff;">
+        安维系统直接改约<br/>
+        <span style="font-size:9px;color:#888;">→ 转「改约流程」</span>
+      </div>
+    </div>
+
+    <!-- 改地址 -->
+    <div class="branch-col">
+      <div class="branch-label" style="color:#e67e22;">改地址</div>
+      <div class="vline" style="height:12px;"></div>
+      <div class="box orange">
+        判断订单类型 & 区域<br/>
+        <span style="font-size:9px;color:#888;">→ 转「改地址流程」</span>
+      </div>
+    </div>
+
+    <!-- 催预约 -->
+    <div class="branch-col">
+      <div class="branch-label red">催预约</div>
+      <div class="vline" style="height:12px;"></div>
+      <div class="box purple">
+        判断是否超时效<br/>
+        <span style="font-size:9px;color:#888;">→ 转「催预约流程」</span>
+      </div>
+    </div>
+
+    <!-- 其他 -->
+    <div class="branch-col">
+      <div class="branch-label" style="color:#666;">其他咨询</div>
+      <div class="vline" style="height:12px;"></div>
+      <div class="box gray">常规解答 / 转知识库</div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ====== 图二：改约流程（安维系统） ====== -->
+<div class="page">
+<h2>二、改约流程 — 安维系统直接操作（新）</h2>
+<div class="flow">
+
+  <div class="start-end">客户要求改时间</div>
+  <div class="arrow"></div>
+
+  <div class="diamond-wrap"><div class="diamond wide"><span>安维系统有<br/>改约按钮？</span></div></div>
+
+  <div class="branch-row" style="margin-top:4px;">
+    <div class="branch-col">
+      <div class="branch-label green">有（大部分订单）</div>
+      <div class="vline" style="height:10px;"></div>
+      <div class="diamond-wrap"><div class="diamond wide"><span>订单状态允许？</span></div></div>
+      <div class="sub-split" style="margin-top:3px;">
+        <div class="half">
+          <div class="branch-label green" style="font-size:9px;">正常服务中</div>
+          <div class="vline" style="height:8px;"></div>
+          <div class="box green" style="font-size:10px;">安维系统操作改约<br/>透传网点/工程师<br/><b>✓ 完成</b></div>
+        </div>
+        <div class="half">
+          <div class="branch-label red" style="font-size:9px;">取消/完成/极速修/夜修</div>
+          <div class="vline" style="height:8px;"></div>
+          <div class="box red" style="font-size:10px;">不可改约<br/>解释原因</div>
+        </div>
+      </div>
+    </div>
+    <div class="branch-col">
+      <div class="branch-label red">无（旧版订单页）</div>
+      <div class="vline" style="height:10px;"></div>
+      <div class="box orange" style="font-size:10px;">旧版页面仍可操作改约<br/>功能等效可用</div>
+    </div>
+  </div>
+
+  <div class="arrow" style="margin-top:8px;"></div>
+  <div class="note" style="max-width:450px;">
+    ⚠ 限制：取消/完成状态不可改 &nbsp;|&nbsp; 极速修、陈修、夜修等增值服务单不可改<br/>
+    ✅ 其余正常服务中的订单均可直接改约，无需发工单
+  </div>
+
+</div>
+</div>
+
+<!-- ====== 图三：改地址流程 ====== -->
+<div class="page">
+<h2>三、改地址流程</h2>
+<div class="flow">
+
+  <div class="start-end">客户要求改地址</div>
+  <div class="arrow"></div>
+
+  <div class="diamond-wrap"><div class="diamond" style="width:150px;"><span>国补订单？</span></div></div>
+  <div class="branch-row" style="margin-top:4px;">
+    <div class="branch-col">
+      <div class="branch-label red">是</div>
+      <div class="vline" style="height:8px;"></div>
+      <div class="box red">不支持改址<br/>建议退款重新下单</div>
+    </div>
+    <div class="branch-col">
+      <div class="branch-label green">否（普通订单）</div>
+      <div class="vline" style="height:8px;"></div>
+      <div class="diamond-wrap"><div class="diamond wide"><span>跨市/跨省？</span></div></div>
+      <div class="sub-split" style="margin-top:3px;">
+        <div class="half">
+          <div class="branch-label green" style="font-size:9px;">不超区</div>
+          <div class="vline" style="height:8px;"></div>
+          <div class="box green" style="font-size:10px;">直接改址<br/>通知网点新地址</div>
+        </div>
+        <div class="half">
+          <div class="branch-label red" style="font-size:9px;">跨市/省</div>
+          <div class="vline" style="height:8px;"></div>
+          <div class="box orange" style="font-size:10px;">咚咚联系目标网点<br/>确认能否承接</div>
+          <div class="vline" style="height:6px;"></div>
+          <div class="sub-split">
+            <div class="half">
+              <div class="branch-label green" style="font-size:9px;">可承接</div>
+              <div class="box green" style="font-size:9px;">改址 + 手工分派网点</div>
+            </div>
+            <div class="half">
+              <div class="branch-label red" style="font-size:9px;">不可承接</div>
+              <div class="box red" style="font-size:9px;">婉拒，建议退款重下单</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow" style="margin-top:8px;"></div>
+  <div class="note" style="max-width:500px;">
+    📋 改址完成后：有异常 → 24H内客服外呼 &nbsp;|&nbsp; 无异常 → 网点正常联系客户预约<br/>
+    💡 最快解决方式：建议客户按新地址重新下单
+  </div>
+
+</div>
+</div>
+
+<!-- ====== 图四：催预约流程 ====== -->
+<div class="page">
+<h2>四、催预约流程</h2>
+<div class="flow">
+
+  <div class="start-end">客户催预约<br/><span style="font-size:10px;font-weight:normal;">下单后未接到预约电话</span></div>
+  <div class="arrow"></div>
+
+  <div class="diamond-wrap"><div class="diamond wide"><span>已超预约<br/>上门时效？</span></div></div>
+  <div class="branch-row" style="margin-top:4px;">
+    <div class="branch-col">
+      <div class="branch-label green">时效内</div>
+      <div class="vline" style="height:8px;"></div>
+      <div class="box">向客户解释<br/>仍在预约时效内</div>
+      <div class="vline" style="height:6px;"></div>
+      <div class="sub-split">
+        <div class="half">
+          <div class="branch-label green" style="font-size:9px;">客户认可</div>
+          <div class="box green" style="font-size:9px;">结束</div>
+        </div>
+        <div class="half">
+          <div class="branch-label red" style="font-size:9px;">客户不认可</div>
+          <div class="box orange" style="font-size:9px;">发工单至站点</div>
+        </div>
+      </div>
+    </div>
+    <div class="branch-col">
+      <div class="branch-label red">超时效</div>
+      <div class="vline" style="height:8px;"></div>
+      <div class="box orange">发工单至站点<br/>要求尽快联系客户</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ====== 图五：工单跟进 & 时效承诺 ====== -->
+<div class="page">
+<h2>五、工单跟进 & 时效承诺</h2>
+<div class="flow">
+
+  <div class="start-end">工单已发至站点</div>
+  <div class="arrow"></div>
+
+  <div class="diamond-wrap"><div class="diamond wide"><span>站点2H内<br/>有回复？</span></div></div>
+
+  <div class="branch-row" style="margin-top:4px;">
+
+    <!-- 有回复 -->
+    <div class="branch-col">
+      <div class="branch-label green">有回复</div>
+      <div class="vline" style="height:10px;"></div>
+      <div class="diamond-wrap"><div class="diamond wide"><span>有明确<br/>上门时间？</span></div></div>
+      <div class="sub-split" style="margin-top:3px;">
+        <div class="half">
+          <div class="branch-label green" style="font-size:9px;">有结果</div>
+          <div class="vline" style="height:6px;"></div>
+          <div class="box green" style="font-size:10px;">最迟<b>48H</b>内外呼<br/>告知客户预约结果</div>
+        </div>
+        <div class="half">
+          <div class="branch-label red" style="font-size:9px;">异常/不满足</div>
+          <div class="vline" style="height:6px;"></div>
+          <div class="box red" style="font-size:10px;"><b>24H</b>内必须外呼<br/>协商改时间<br/>重新工单</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 无回复 -->
+    <div class="branch-col">
+      <div class="branch-label red">2H无回复</div>
+      <div class="vline" style="height:10px;"></div>
+      <div class="box orange">升级工单 / 咚咚对接运营</div>
+      <div class="vline" style="height:8px;"></div>
+      <div class="box red"><b>24H</b>内必须外呼客户<br/>告知进展</div>
+    </div>
+
+  </div>
+
+  <div class="arrow" style="margin-top:10px;"></div>
+  <div class="diamond-wrap"><div class="diamond wide"><span>一线首次<br/>协商成功？</span></div></div>
+  <div class="branch-row" style="margin-top:4px;">
+    <div class="branch-col">
+      <div class="branch-label green">是</div>
+      <div class="box green">按约定时间上门 → 关单</div>
+    </div>
+    <div class="branch-col">
+      <div class="branch-label red">否（客户不认可）</div>
+      <div class="vline" style="height:6px;"></div>
+      <div class="box purple"><b>升级二线</b><br/>二线对接省区/中心<br/>→ 2H内给客户答复<br/>→ 客服24H内回访</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ====== 图六：服务闭环 ====== -->
+<div class="page">
+<h2>六、人工客服跟进 → 服务闭环</h2>
+
+<div class="timeline-box" style="margin-bottom:12px; text-align:center;">
+  <b>时效承诺总览</b><br/>
+  <span class="tag blue">站点回复</span> 2H内 &nbsp;
+  <span class="tag red">无结果外呼</span> 24H内 &nbsp;
+  <span class="tag green">有结果告知</span> 最迟48H &nbsp;
+  <span class="tag red">升级二线答复</span> 2H内
+</div>
+
+<div class="flow">
+  <div class="start-end">服务进行中</div>
+  <div class="arrow"></div>
+
+  <div class="diamond-wrap"><div class="diamond wide"><span>时效内系统<br/>显示完成？</span></div></div>
+  <div class="branch-row" style="margin-top:4px;">
+    <div class="branch-col">
+      <div class="branch-label green">是 — 无异常</div>
+      <div class="vline" style="height:8px;"></div>
+      <div class="box green">系统自动关单<br/><span style="font-size:9px;">无需客服外呼确认</span></div>
+    </div>
+    <div class="branch-col">
+      <div class="branch-label red">否 — 超时/异常</div>
+      <div class="vline" style="height:8px;"></div>
+      <div class="box red">24H内客服主动介入</div>
+      <div class="vline" style="height:6px;"></div>
+      <div class="box orange">外呼客户，确认问题<br/>协调网点 / 升级处理</div>
+      <div class="vline" style="height:6px;"></div>
+      <div class="box purple">跟进至服务完成 → 手动关单</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ====== 图七：待确认事项 ====== -->
+<div class="page">
+<h2>七、待确认 & 下一步</h2>
+<div class="flow" style="gap:7px;">
+
+  <div class="box orange" style="min-width:380px; text-align:left;">
+    <b>❓ 1.</b> 安维系统改约功能 → 越哥拉通终端，确认权限并宣贯给客服团队，不再依赖工单
+  </div>
+
+  <div class="box orange" style="min-width:380px; text-align:left;">
+    <b>❓ 2.</b> 客服使用安维改约后 → 终端履约率能否提升？数据能否获取？（虎哥关注）
+  </div>
+
+  <div class="box orange" style="min-width:380px; text-align:left;">
+    <b>❓ 3.</b> 改地址跨省流程 SOP → 斌哥后续发话术，需整理为统一标准
+  </div>
+
+  <div class="box orange" style="min-width:380px; text-align:left;">
+    <b>❓ 4.</b> 智能预约电话（下单后女声机器人）→ 哪个团队做的？与刘凌恒沟通
+  </div>
+
+  <div class="box orange" style="min-width:380px; text-align:left;">
+    <b>❓ 5.</b> 国补订单改址限制、极速修/夜修不可改约 → 需完整限制清单
+  </div>
+
+  <div class="box orange" style="min-width:380px; text-align:left;">
+    <b>❓ 6.</b> 旧版安维页面 vs 新版 → 是否所有订单类型都有改约入口？需全量验证
+  </div>
+
+</div>
+</div>
+
+</body>
+</html>
